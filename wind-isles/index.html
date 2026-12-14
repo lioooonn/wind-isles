@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>逐风群岛 · WIND ISLES</title>
+<meta name="description" content="驾驶红色双翼机，横跨晴风海湾、霞光群礁和月影海峡，在金色风环间挑战你的最佳航迹。">
+<meta name="theme-color" content="#168bd4"><link rel="stylesheet" href="style.css">
+</head><body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="loud" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><path d="M7 8a5 5 0 1 1 7.4 4.38c-1.72.84-2.4 1.18-2.4 3.08M12 20h.01" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7a1.4 1.4 0 0 1 2-1.3l13 7.4a1.4 1.4 0 0 1 0 2.4L8 20.6a1.4 1.4 0 0 1-2-1.3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M6 4h12v4c0 5-2.6 8-6 8S6 13 6 8zm0 2H2q0 7 6 7m10-7h4q0 7-6 7M12 16v4M7 21h10"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12m0-12L6 18"/></symbol>
+<symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" stroke-width="3"/><path d="M12 1v5M1 12h5M12 18v5M18 12h5"/></symbol>
+</defs></svg>
+<main id="stage" data-state="loading">
+<canvas id="sky" aria-label="逐风群岛 3D 飞行画面"></canvas>
+<div id="shade"></div>
+<div id="loader"><div class="spinner"></div><b id="loadText">正在准备起飞</b></div>
+<div id="tools">
+ <button id="info" class="round" aria-label="玩法说明" title="玩法说明"><svg><use href="#question"/></svg></button>
+ <button id="audio" class="round" aria-label="关闭声音" title="开关声音"><svg><use href="#loud"/></svg></button>
+ <button id="full" class="round" aria-label="切换全屏" title="切换全屏"><svg><use href="#screen"/></svg></button>
+ <button id="pause" class="round" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button>
+</div>
+<section id="home" hidden>
+ <div class="wordmark">
+  <svg class="badge" viewBox="0 0 240 44" aria-hidden="true"><g fill="#fff7db" stroke="none"><path id="wing" d="M93 13 7 9l9 8 77 2zm1 10-70-2 11 8h61zm4 10H43l13 7 49-2z"/><use href="#wing" transform="translate(240 0) scale(-1 1)"/><circle cx="120" cy="22" r="20" fill="#094570" stroke="#fff" stroke-width="3"/><path d="m120 5 4.2 11.5L137 17l-10 8 3 12-10-7-10 7 3-12-10-8 12.8-.5Z" fill="#ffcf3f"/></g></svg>
+  <h1>逐风群岛</h1><div class="roman">WIND ISLES</div>
+ </div>
+ <div class="selectblock">
+  <div class="route">
+   <button id="prev" aria-label="上一条航线"><i></i></button>
+   <span id="routeText" aria-live="polite"><b id="routeName"></b><small id="rank"></small></span>
+   <button id="next" aria-label="下一条航线"><i></i></button>
+  </div>
+  <button class="launch" id="start"><svg><use href="#play"/></svg>开始飞行</button>
+  <div class="best"><svg><use href="#cup"/></svg><span id="record">最高分　0</span></div>
+ </div>
+ <button id="watch"><svg><use href="#play"/></svg>观看宣传片</button>
+</section>
+<section id="hud" hidden>
+ <div class="score"><small id="stageName"></small><strong id="pts">00000</strong></div>
+ <div class="flightprogress"><div><svg><use href="#ring"/></svg><b id="count">0 / 18</b><span id="target"></span></div><div class="bar"><i id="done"></i></div></div>
+ <div id="signal" aria-live="polite"></div><div id="streak"></div>
+ <div id="tutorial"></div>
+ <div id="pad"><i></i></div>
+ <div id="aim"></div><div id="guide"><span>◆</span></div>
+</section>
+<div id="veil" hidden>
+ <section class="box" id="help" hidden>
+  <button id="closeHelp" class="round" aria-label="关闭"><svg><use href="#x"/></svg></button>
+  <div class="stripe"></div><h2>飞行指南</h2>
+  <p>飞机自动向前飞。小圆点标记你保持当前高度和左右位置时会经过的地方。把它移进金环，达到目标即可过关。</p>
+  <div class="instruction"><strong>电脑</strong>方向键或 W A S D 操纵，Esc 暂停。</div>
+  <div class="instruction"><strong>触屏</strong>按住画面拖动，松手停止转向。</div>
+  <p>越靠近圆心，得分越高。连续穿过 3 环会自动加速，漏掉一环会中断连击。</p>
+  <button class="launch" id="gotIt">知道了</button>
+ </section>
+ <section id="pauseBox" class="box" hidden><div class="stripe"></div><h2>已暂停</h2><div id="pauseRoute"></div>
+ <button class="launch" id="resume">继续飞行</button>
+ <button class="secondary" id="restart">重新挑战</button><button class="plain back">返回选关</button></section>
+ <section id="result" class="box" hidden><div class="stripe"></div><small id="finishRoute"></small><h2 id="ending"></h2>
+  <div id="finalScore"></div><div id="stats"></div><p id="bestText"></p>
+  <button class="launch" id="advance"></button><button class="secondary" id="again">再飞一次</button><button class="plain back">返回选关</button>
+ </section>
+ <section id="cinema" hidden><button id="closeTrailer" class="round" aria-label="关闭宣传片"><svg><use href="#x"/></svg></button><video id="trailer" controls playsinline preload="none" src="trailer.mp4"></video></section>
+</div>
+<div id="fallback" hidden><h2>需要启用 3D 图形加速</h2><p>请用支持 WebGL 2 的浏览器打开，或先观看游戏宣传片。</p><button id="fallbackBtn" class="launch">观看宣传片</button></div>
+</main>
+<script type="module" src="game.js"></script>
+</body></html>
