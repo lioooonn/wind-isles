@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#168bd4">
+<title>逐風群島 · Wind Isles</title>
+<script>
+const game=new URL('./wind-isles/index.html',location.href);
+game.search=location.search;
+game.searchParams.set('v','2.0');
+game.hash=location.hash;
+location.replace(game.href);
+</script>
+</head><body><a href="./wind-isles/index.html?lang=zh">進入逐風群島</a> · <a lang="en" href="./wind-isles/index.html?lang=en">Play Wind Isles in English</a></body>
+</html>
